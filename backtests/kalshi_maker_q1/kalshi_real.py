@@ -99,6 +99,7 @@ for lg, series_list in SERIES.items():
             if len(teams) != 2 or 'TIE' not in mk: unmatched.append((et, 'not 3 markets')); continue
             c = S[(S.league == lg) & ((S.date - pd.Timestamp(d)).abs() <= pd.Timedelta(days=1))
                   & (((S.home == teams[0]) & (S.away == teams[1])) | ((S.home == teams[1]) & (S.away == teams[0])))]
+            if len(c) > 1: c = c[c.date == pd.Timestamp(d)]   # back-to-back vs same opponent -> exact date
             if len(c) != 1: unmatched.append((et, f'{len(c)} schedule matches')); continue
             c = c.iloc[0]
             if c.neutral: unmatched.append((et, 'neutral site')); continue
